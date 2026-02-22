@@ -426,9 +426,9 @@
 %                Commands for utilities
 %-------------------------------------------------------------------------------
 % Use to align an element of tabular table
-\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
 
 % Use to draw horizontal line with specific thickness
 \def\vhrulefill#1{\leavevmode\leaders\hrule\@height#1\hfill \kern\z@}
@@ -663,16 +663,18 @@
 % Usage: \cventry{<position>}{<title>}{<location>}{<date>}{<description>}
 \newcommand*{\cventry}[5]{%
 %  \par % Ensure vertical mode
-  \vspace{+1.0mm}
-  %\vspace{12pt} 
+  \vspace{+5.0mm}
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
 %  \noindent % Prevent paragraph indentation
     \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\dimexpr\textwidth - 4.5cm} R{4.5cm}}
       \ifempty{#2#3}
         {\entrypositionstyle{#1} & \entrydatestyle{#4} \\}
-        {\entrytitlestyle{#2} & \entrylocationstyle{#3} \\
-        \entrypositionstyle{#1} & \entrydatestyle{#4} \\}
+        {\ifstrempty{#1}
+          {\entrytitlestyle{#2} & \entrylocationstyle{#3}\newline\entrydatestyle{#4} \\}
+          {\entrytitlestyle{#2} & \entrylocationstyle{#3} \\
+          \entrypositionstyle{#1} & \entrydatestyle{#4} \\}
+        }
       \ifstrempty{#5}
         {}
         %{\multicolumn{2}{L{\dimexpr\textwidth}}{\descriptionstyle{#5}} \\}
@@ -729,7 +731,7 @@
   \begin{center}
     \setlength\tabcolsep{1ex}
     \setlength{\extrarowheight}{0pt}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r L{\textwidth - 4.0cm}}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l L{\textwidth - 4.0cm}}
 }{%
     \end{tabular*}
   \end{center}
@@ -742,15 +744,13 @@
 
 % Define an environment for cvitems(for cventry)
 \newenvironment{cvitems}{%
-  \vspace{1.0mm}
-  \begin{justify}
-  \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
+  \vspace{-4.0mm}
+  \begin{itemize}[leftmargin=2ex, nosep, noitemsep, topsep=0pt, partopsep=0pt]
     \setlength{\parskip}{0pt}
     \renewcommand{\labelitemi}{\bullet}
 }{%
   \end{itemize}
-  \end{justify}
-  \vspace{-4.0mm}
+  \vspace{-2.0mm}
 }
 
 
