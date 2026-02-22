@@ -1,0 +1,13 @@
+# Cover letters — kept out of repo to avoid exposing application targets
+Zare_Soudeh_CoverLetter.*
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Generated PDF (rebuild locally)
+*.pdf
